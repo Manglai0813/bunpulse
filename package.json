@@ -1,0 +1,22 @@
+{
+  "name": "bunpulse",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "workspaces": ["apps/*", "packages/*"],
+  "scripts": {
+    "dev": "bun scripts/dev.ts",
+    "dev:local": "bun scripts/dev.ts local",
+    "dev:binance": "bun scripts/dev.ts binance",
+    "dev:api": "bun --env-file=../../.env --cwd apps/api dev",
+    "dev:web": "bun --env-file=../../.env --cwd apps/web dev",
+    "check": "biome check .",
+    "format": "biome check --write .",
+    "test": "bun test tests",
+    "typecheck": "bun run --cwd packages/shared typecheck && bun run --cwd packages/database typecheck && bun run --cwd packages/redis typecheck && bun run --cwd apps/api typecheck && bun run --cwd apps/web typecheck"
+  },
+  "devDependencies": {
+    "@biomejs/biome": "1.9.4",
+    "typescript": "5.7.3"
+  }
+}

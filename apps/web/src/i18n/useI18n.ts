@@ -1,0 +1,12 @@
+import { useContext } from "react";
+import { I18nContext } from "./I18nProvider";
+
+export const useI18n = () => {
+  const context = useContext(I18nContext);
+
+  if (!context) {
+    throw new Error("I18nProvider is missing");
+  }
+
+  return context;
+};
