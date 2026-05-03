@@ -18,7 +18,8 @@ PostgreSQLがローカルで起動していること。
 ```text
 database bunpulse
 user bunpulse
-password bunpulse
+password bunpulse@2026
+url password bunpulse%402026
 host localhost
 port 5432
 ```
@@ -58,13 +59,13 @@ GRANT ALL PRIVILEGES ON DATABASE bunpulse TO bunpulse;
 プロジェクトで使う接続URLは次の形式である。
 
 ```bash
-export DATABASE_URL=postgres://bunpulse:bunpulse@localhost:5432/bunpulse
+export DATABASE_URL=postgres://bunpulse:bunpulse%402026@localhost:5432/bunpulse
 ```
 
 APIをDB接続ありで起動する場合も同じ値を使う。
 
 ```bash
-DATABASE_URL=postgres://bunpulse:bunpulse@localhost:5432/bunpulse REDIS_URL=redis://127.0.0.1:6379 bun run dev:api
+DATABASE_URL=postgres://bunpulse:bunpulse%402026@localhost:5432/bunpulse REDIS_URL=redis://127.0.0.1:6379 bun run dev:api
 ```
 
 ## 6 Drizzleでテーブルを作成する
@@ -73,17 +74,17 @@ DATABASE_URL=postgres://bunpulse:bunpulse@localhost:5432/bunpulse REDIS_URL=redi
 schemaの定義元はpackages/database/src/schema.tsである。
 
 ```bash
-DATABASE_URL=postgres://bunpulse:bunpulse@localhost:5432/bunpulse bun run --cwd packages/database generate
+DATABASE_URL=postgres://bunpulse:bunpulse%402026@localhost:5432/bunpulse bun run --cwd packages/database generate
 ```
 
 ```bash
-DATABASE_URL=postgres://bunpulse:bunpulse@localhost:5432/bunpulse bun run --cwd packages/database migrate
+DATABASE_URL=postgres://bunpulse:bunpulse%402026@localhost:5432/bunpulse bun run --cwd packages/database migrate
 ```
 
 初期データを投入する。
 
 ```bash
-DATABASE_URL=postgres://bunpulse:bunpulse@localhost:5432/bunpulse bun run --cwd packages/database seed
+DATABASE_URL=postgres://bunpulse:bunpulse%402026@localhost:5432/bunpulse bun run --cwd packages/database seed
 ```
 
 ## 7 手動SQLでテーブルを作成する場合
@@ -92,7 +93,7 @@ Drizzle migrationを使わずに学習目的で手動作成する場合のSQLで
 通常開発では第6章の手順を優先する。
 
 ```bash
-psql postgres://bunpulse:bunpulse@localhost:5432/bunpulse
+psql postgres://bunpulse:bunpulse%402026@localhost:5432/bunpulse
 ```
 
 ```sql
@@ -128,19 +129,19 @@ SET
 接続確認。
 
 ```bash
-psql postgres://bunpulse:bunpulse@localhost:5432/bunpulse -c "SELECT current_database(), current_user;"
+psql postgres://bunpulse:bunpulse%402026@localhost:5432/bunpulse -c "SELECT current_database(), current_user;"
 ```
 
 テーブル確認。
 
 ```bash
-psql postgres://bunpulse:bunpulse@localhost:5432/bunpulse -c "\dt"
+psql postgres://bunpulse:bunpulse%402026@localhost:5432/bunpulse -c "\dt"
 ```
 
 初期データ確認。
 
 ```bash
-psql postgres://bunpulse:bunpulse@localhost:5432/bunpulse -c "SELECT symbol, display_name, is_active FROM market_symbols ORDER BY symbol;"
+psql postgres://bunpulse:bunpulse%402026@localhost:5432/bunpulse -c "SELECT symbol, display_name, is_active FROM market_symbols ORDER BY symbol;"
 ```
 
 APIのbootstrap確認。
